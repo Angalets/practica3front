@@ -16,14 +16,16 @@ async function loadComments() {
             return;
         }
 
-        container.innerHTML = data.map(c => `
-            <div class="comment-card">
-                <h4>${c.username}</h4>
-                <p>${c.message}</p>
-                <small>${new Date(c.date).toLocaleString()}</small>
-                <button onclick="deleteComment(${c.id})">Eliminar</button>
-            </div>
-        `).join('');
+container.innerHTML = data.map(c => `
+    <div class="comment-card">
+        <div class="comment-header">
+            <h4>@${c.username}</h4>
+            <button class="btn-delete" onclick="deleteComment(${c.id})">Eliminar</button>
+        </div>
+        <p>${c.message}</p>
+        <small>📅 ${new Date(c.date).toLocaleString()}</small>
+    </div>
+`).join('');
     } catch (err) {
         console.error("Error:", err);
     }
@@ -61,4 +63,5 @@ window.deleteComment = async (id) => {
 };
 
 // Carga inicial al abrir la web
+
 loadComments();
