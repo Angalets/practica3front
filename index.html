@@ -2,25 +2,38 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Comentarios</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muro de comentarios</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <h1>Comentarios de Usuarios</h1>
+    <div class="app-container">
+        <header>
+            <h1>Muro de comentarios</h1>
+            <p>Práctica de frontend</p>
+        </header>
         
-        <form id="comment-form">
-            <input type="text" id="username" placeholder="Tu nombre de usuario" required>
-            <textarea id="message" placeholder="Escribe un comentario (mín. 5 caracteres)" required></textarea>
-            <button type="submit" id="btn-post">Publicar</button>
-        </form>
-
-        <hr>
-
-        <div id="comments-wrapper">
-            <div id="comments-container">
+        <section class="form-section">
+            <form id="comment-form">
+                <div class="input-group">
+                    <label for="username">Usuario</label>
+                    <input type="text" id="username" placeholder="@tu_usuario" required>
                 </div>
-        </div>
+                <div class="input-group">
+                    <label for="message">Mensaje</label>
+                    <textarea id="message" rows="3" placeholder="¿Qué estás pensando? (mín. 5 caracteres)" required></textarea>
+                </div>
+                <button type="submit" id="btn-post">Publicar Comentario</button>
+            </form>
+        </section>
+
+        <section class="wall-section">
+            <div id="comments-wrapper">
+                <div id="comments-container">
+                    </div>
+            </div>
+        </section>
     </div>
 
     <script type="module" src="js/app.js"></script>
